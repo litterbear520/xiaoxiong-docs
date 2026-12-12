@@ -3,6 +3,11 @@ title: 更新日志
 description: 小熊API 的模型、价格、线路和文档变化
 ---
 
+## 2026-12-12
+
+- 新增 OpenAI 模型 `gpt-6.3-astra` 和 `gpt-6.3-astra-fast`。`gpt-6.3-astra` 是新旗舰模型，和 `gpt-6.2-astra` 同价；`gpt-6.3-astra-fast` 走 OpenAI Fast 档，出字更快，按原模型 2 倍计费。见 [可用模型](/docs/models/)。
+- [可用模型](/docs/models/) 页的 OpenAI 示例模型从 `gpt-6.2-astra` 改为 `gpt-6.3-astra`，最难的问题改为推荐 `gpt-6.3-astra`；[Claude Code](/docs/tools/claude-code/) 页 `settings.json` 示例里的 `ANTHROPIC_DEFAULT_OPUS_MODEL` 改为 `gpt-6.3-astra`。原来的模型仍然可用。
+
 ## 2026-11-23
 
 - [Claude Code](/docs/tools/claude-code/#手动添加) 页手动添加的模型改为 `claude-sonnet-4-6`、`claude-opus-4-6` 和 `gpt-6-luna`，和一键导入相同。原来写的 `claude-sonnet-5-5`、`claude-opus-5-5`、`claude-fable-5-1` 和 `claude-haiku-5-5` 现在用不了。
