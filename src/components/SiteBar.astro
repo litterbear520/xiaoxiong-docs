@@ -24,7 +24,17 @@ const labels = LABELS
 
   <div class="xx-brand">
     <a class="xx-brand-link" href="/">
-      <img src="/brand/logo.png" alt="" width="24" height="24" />
+      <div class="xx-logo">
+        <img src="/brand/logo.png" alt="" width="24" height="24" />
+        <!-- Christmas 2026: the hat the console puts on the bear (new-api web/src/features/xmas/santa-hat.tsx), on the 24-unit grid of the logo. It comes off by itself on 28 December, 00:00 Taipei time. -->
+        <svg class="xx-hat" data-xmas-hat viewBox="0 -3 24 27" aria-hidden="true" shape-rendering="crispEdges">
+          <path fill="#D5362F" d="M9 2.25h6V4.5H9zM9.75.75h6v1.5h-6zM11.25-.75h6v1.5h-6zM14.25-2.25h4.5v1.5h-4.5z"></path>
+          <path fill="#FBE9DA" d="M17.25-.75h3v3h-3zM8.25 4.5h7.5v1.9h-7.5z"></path>
+        </svg>
+        <script is:inline>
+          if (Date.now() < Date.UTC(2026, 11, 27, 16)) document.querySelector('[data-xmas-hat]').dataset.on = ''
+        </script>
+      </div>
       <span data-brand-name>小熊API</span>
     </a>
   </div>
@@ -845,7 +855,26 @@ const labels = LABELS
     color: inherit;
     text-decoration: none;
   }
+  .xx-logo {
+    position: relative;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .xx-hat {
+    display: none;
+    position: absolute;
+    top: -12.5%;
+    left: 0;
+    width: 100%;
+    height: 112.5%;
+    pointer-events: none;
+  }
+  .xx-hat[data-on] {
+    display: block;
+  }
   .xx-brand-link img {
+    display: block;
     width: 1.5rem;
     height: 1.5rem;
     flex-shrink: 0;

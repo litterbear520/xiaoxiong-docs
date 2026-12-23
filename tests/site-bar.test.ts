@@ -327,6 +327,13 @@ describe('the first paint', () => {
     }
   })
 
+  it('puts the Christmas hat on the logo until 28 December, 00:00 Taipei time, without moving anything', () => {
+    expect(bar).toContain("if (Date.now() < Date.UTC(2026, 11, 27, 16)) document.querySelector('[data-xmas-hat]').dataset.on = ''")
+    expect(Date.UTC(2026, 11, 27, 16)).toBe(Date.parse('2026-12-28T00:00:00+08:00'))
+    expect(bar).toMatch(/\.xx-hat \{\s*display: none;\s*position: absolute;/)
+    expect(bar).toMatch(/\.xx-hat\[data-on\] \{\s*display: block;/)
+  })
+
   it('starts no transition from the style computed before the stylesheet', () => {
     expect(bar).toMatch(/\[data-site-bar\]:not\(\[data-ready\]\) \*\s*\{\s*transition: none;/)
     const read = bar.indexOf('void getComputedStyle(bar)')
